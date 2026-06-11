@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #ffffff;
+  --color-brand-card: #ffffff;
+  --color-brand-primary: #0d9488;      /* Teal-600 */
+  --color-brand-secondary: #0f766e;    /* Teal-700 */
+  --color-brand-accent: #0f766e;
+  --color-brand-text: #0f172a;         /* Slate-900 */
+  --color-brand-gray: #475569;         /* Slate-600 */
+  --color-brand-darkgray: #f1f5f9;     /* Slate-100 */
+  
+  --font-sans: 'Outfit', 'Inter', var(--font-geist-sans), sans-serif;
+  
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  @keyframes glow {
+    0% {
+      box-shadow: 0 0 5px rgba(13, 148, 136, 0.1), 0 0 10px rgba(13, 148, 136, 0.05);
+    }
+    100% {
+      box-shadow: 0 0 20px rgba(13, 148, 136, 0.3), 0 0 30px rgba(20, 184, 166, 0.2);
+    }
+  }
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html, body {
+  background-color: #ffffff;
+  color: #0f172a;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  font-family: 'Outfit', 'Inter', sans-serif;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 8px 30px 0 rgba(15, 23, 42, 0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(13, 148, 136, 0.3);
+  box-shadow: 0 10px 40px -10px rgba(13, 148, 136, 0.15);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+/* Grid & Dots Backgrounds */
+.grid-bg {
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+}
+
+.dot-bg {
+  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+}
+
+/* Glowing text and gradients */
+.text-gradient {
+  background: linear-gradient(135deg, #0f172a 30%, #0d9488 70%, #0f766e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-purple-cyan {
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 50%, #14b8a6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Interactive elements */
+.glowing-border {
+  position: relative;
+}
+
+.glowing-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(to right, #0d9488, #14b8a6);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.3;
+  transition: opacity 0.3s;
+}
+
+.glowing-border:hover::before {
+  opacity: 1;
+}
+
+.glow-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.glow-btn::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: -100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: all 0.5s ease;
+}
+
+.glow-btn:hover::after {
+  left: 100%;
+}
+
+/* GLOBAL LIGHT THEME COLOR OVERRIDES FOR HIGH CONTRAST READABILITY */
+
+/* 1. Reset headings and labels to slate-900 */
+h1, h2, h3, h4, h5, h6 {
+  color: #0f172a !important;
+}
+
+/* 2. Global white text fallback to slate-900 (prevents invisible text on white background) */
+.text-white {
+  color: #0f172a !important;
+}
+
+/* 3. Global grey texts mapping to slate-600 */
+.text-brand-gray {
+  color: #475569 !important;
+}
+
+/* Handle opacity gray text classes */
+.text-brand-gray\/40 { color: rgba(15, 23, 42, 0.45) !important; }
+.text-brand-gray\/50 { color: rgba(15, 23, 42, 0.55) !important; }
+.text-brand-gray\/60 { color: rgba(15, 23, 42, 0.65) !important; }
+.text-brand-gray\/80 { color: rgba(15, 23, 42, 0.8) !important; }
+
+/* 4. Correct hover states (links turning white on hover) */
+.hover\:text-white:hover {
+  color: #0d9488 !important; /* Mapped to dark teal on hover instead of turning white */
+}
+
+.group:hover .group-hover\:text-white,
+.group-hover\:text-white {
+  color: #0d9488 !important;
+}
+
+.hover\:text-brand-gray:hover {
+  color: #475569 !important;
+}
+
+/* 5. Force links in navbar to render readable slate-600 and hover slate-900 */
+nav a, nav span {
+  color: #475569;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: #0f172a !important;
+}
+
+/* 6. Maintain readable text inside buttons with dark backgrounds */
+.bg-brand-primary,
+.bg-brand-secondary,
+.bg-brand-accent,
+.bg-gradient-to-r,
+.glow-btn,
+.bg-emerald-950,
+.bg-teal-950,
+.bg-slate-900,
+.bg-black,
+#stripe-success-btn,
+#razorpay-success-btn,
+button[type="submit"],
+.bg-brand-primary *,
+.bg-brand-secondary *,
+.bg-brand-accent *,
+.bg-gradient-to-r *,
+.glow-btn *,
+button[type="submit"] * {
+  color: #ffffff !important;
+}
+
+/* 7. Ensure footer elements remain fully readable in their dark style block */
+footer,
+footer *,
+footer p,
+footer span,
+footer h4,
+footer a {
+  color: #94a3b8 !important;
+}
+
+footer a:hover {
+  color: #ffffff !important;
+}
+
+footer h4 {
+  color: #ffffff !important;
+}
+
+footer button[type="submit"] *,
+footer button[type="submit"] {
+  color: #ffffff !important;
+}
+
+/* 8. Fix workflow canvas node outlines and log logs */
+.font-mono {
+  color: #1e293b !important;
+}
+.font-mono .text-brand-accent {
+  color: #0f766e !important;
+}
+.font-mono .text-brand-primary {
+  color: #0d9488 !important;
+}
+.text-amber-400 {
+  color: #d97706 !important; /* Warm dark amber stars for better contrast */
+}
